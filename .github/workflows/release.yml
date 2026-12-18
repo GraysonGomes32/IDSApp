@@ -1,8 +1,10 @@
 name: Release
 
-# Push a tag such as v1.0.0 to build the app for Windows, macOS and Linux
-# and attach the downloads to a GitHub Release.
+# Publish a GitHub Release (or push a tag such as v1.0.0) to build the app for
+# Windows, macOS and Linux and attach the downloads to that release.
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
@@ -71,4 +73,3 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: downloads/*.zip
-          generate_release_notes: true
