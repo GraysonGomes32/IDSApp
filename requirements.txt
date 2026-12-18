@@ -1,0 +1,4 @@
+# Sentinel IDS runs on the Python standard library alone (tkinter included).
+# These packages are only needed to run the tests and build the packaged app.
+pytest>=8.0
+pyinstaller>=6.0
