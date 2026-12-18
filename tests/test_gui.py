@@ -1,7 +1,7 @@
 """End-to-end tests that drive the real desktop window.
 
 They are skipped automatically when no display is available (for example on
-a headless server without Xvfb).
+a headless server without Xvfb), or when SENTINEL_SKIP_GUI_TESTS is set.
 """
 
 import os
@@ -15,6 +15,10 @@ import ids  # noqa: E402
 
 
 def _display_available() -> bool:
+    # Headless macOS CI runners hang (rather than fail) when Tk opens a window,
+    # so CI can opt out of the window tests explicitly.
+    if os.environ.get("SENTINEL_SKIP_GUI_TESTS"):
+        return False
     try:
         root = tk.Tk()
         root.destroy()

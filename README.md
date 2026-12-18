@@ -113,7 +113,7 @@ pip install -r requirements.txt
 python -m pytest
 ```
 
-The tests cover the parser, every detection rule, alert structure, exports, the command line and the desktop window itself (the window tests are skipped automatically on machines with no display; on a headless Linux server run them with `xvfb-run -a python -m pytest`).
+The tests cover the parser, every detection rule, alert structure, exports, the command line and the desktop window itself (the window tests are skipped automatically on machines with no display, or when `SENTINEL_SKIP_GUI_TESTS=1` is set; on a headless Linux server run them with `xvfb-run -a python -m pytest`).
 
 ## Packaging
 

@@ -13,6 +13,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +27,7 @@ jobs:
           xvfb-run -a python -m pytest
       - name: Run tests
         if: runner.os != 'Linux'
+        # macOS runners have no usable window server, so the window tests run on Linux and Windows only.
+        env:
+          SENTINEL_SKIP_GUI_TESTS: ${{ runner.os == 'macOS' && '1' || '' }}
         run: python -m pytest

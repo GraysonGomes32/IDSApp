@@ -22,6 +22,7 @@ jobs:
           - os: ubuntu-latest
             artifact: SentinelIDS-linux.zip
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +31,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Test
         if: runner.os != 'Linux'
+        env:
+          SENTINEL_SKIP_GUI_TESTS: ${{ runner.os == 'macOS' && '1' || '' }}
         run: python -m pytest
       - name: Test (Linux)
         if: runner.os == 'Linux'
