@@ -128,12 +128,7 @@ The result is in `dist/` – `SentinelIDS.exe` on Windows, `SentinelIDS.app` on 
 
 ### Publishing a release
 
-Publishing a GitHub Release (or pushing a version tag) builds the app on Windows, macOS and Linux with GitHub Actions and attaches the downloads to that release:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+Publishing a GitHub Release (Releases → *Draft a new release*, with a new tag such as `v1.1.0`) builds the app on Windows, macOS and Linux with GitHub Actions and attaches the downloads to that release a few minutes later. To rebuild the downloads for an existing release, run the **Release** workflow from the Actions tab and enter its tag.
 
 ## Project structure
 
